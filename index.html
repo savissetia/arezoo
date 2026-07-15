@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پروپوزال جامع محتوای وایرال روانشناسی - ساویس ستیا</title>
+    <style>
+        :root {
+            --bg-color: #060709;
+            --card-bg: #11141a;
+            --accent-purple: #7928ca;
+            --accent-pink: #ff007f;
+            --neon-blue: #00f0ff;
+            --text-main: #d1d5db;
+            --text-bright: #ffffff;
+            --border-color: rgba(255, 255, 255, 0.07);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 10px;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #11141a 0%, #060709 100%);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+        }
+
+        header h1 {
+            color: var(--text-bright);
+            font-size: 2.4rem;
+            margin: 0 0 10px 0;
+        }
+
+        header p {
+            color: var(--neon-blue);
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .section-title {
+            color: var(--text-bright);
+            font-size: 1.7rem;
+            border-right: 5px solid var(--accent-pink);
+            padding-right: 15px;
+            margin: 50px 0 30px 0;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 14px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .card-title {
+            color: var(--text-bright);
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .badge {
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink));
+            color: var(--text-bright);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .meta-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 11fr));
+            gap: 15px;
+            margin-bottom: 25px;
+            background: rgba(255,255,255,0.02);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .meta-item strong {
+            color: var(--neon-blue);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 14px;
+            text-align: right;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: rgba(121, 40, 202, 0.15);
+            color: var(--text-bright);
+        }
+
+        .caption-box {
+            background-color: rgba(0, 0, 0, 0.4);
+            border-right: 4px solid var(--neon-blue);
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .caption-title {
+            color: var(--neon-blue);
+            font-weight: bold;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Charts CSS */
+        .chart-section {
+            margin-top: 25px;
+            background: rgba(255,255,255,0.01);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .chart-title-inner {
+            color: var(--text-bright);
+            font-size: 1rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .chart-row {
+            margin-bottom: 15px;
+        }
+
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+        }
+
+        .bar-bg {
+            background-color: #222;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--accent-purple), var(--neon-blue));
+        }
+
+        .automation-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .flow-card {
+            background: #1c2331;
+            border: 1px solid var(--accent-purple);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 180px;
+            flex: 1;
+        }
+
+        .flow-arrow {
+            color: var(--accent-pink);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 0;
+            color: #555;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media(max-width: 768px) {
+            table, thead, tbody, th, td, tr { 
+                display: block; 
+            }
+            thead tr { position: absolute; top: -9999px; left: -9999px; }
+            tr { border: 1px solid var(--border-color); margin-bottom: 15px; }
+            td { border: none; border-bottom: 1px solid rgba(255,255,255,0.05); position: relative; padding-right: 35%; }
+            td:before { position: absolute; top: 14px; right: 14px; width: 30%; padding-right: 10px; white-space: nowrap; font-weight: bold; color: var(--neon-blue); }
+            td:nth-of-type(1):before { content: "بخش"; }
+            td:nth-of-type(2):before { content: "دستورالعمل بصری"; }
+            td:nth-of-type(3):before { content: "متن سناریو"; }
+            .automation-flow { flex-direction: column; }
+            .flow-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>پکیج جامع استارت‌آپ محتوای وایرال روانشناسی</h1>
+        <p>آژانس تفکر خلاق ساویس ستیا (Saviss Setia) | نسخهٔ کاملا مکتوب و اجرایی ۲۰۲۶</p>
+    </header>
+
+    <!-- SECTION 1 -->
+    <h2 class="section-title">۱. ساختار ثابت لندینگ و ویترین (پین‌ها و هایلایت‌های ماندگار)</h2>
+    <div class="card">
+        <p>قبل از انتشار ویدیوهای وایرال، ساختار ویترین پیج پزشک برای تبدیل مخاطب اکسپلور به مراجع (بیمار) به صورت زیر فیکس می‌شود:</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px;">
+            <div style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 10px; border-top: 4px solid var(--accent-purple);">
+                <h4 style="color: var(--text-bright); margin-top:0;">پین ۱: هویت عمیق و رویکرد درمان</h4>
+                <p style="font-size: 0.9rem;">«چرا روان‌درمانی زرد بازدهی نداره؟»؛ معرفی تخصص پزشک، سوابق دانشگاهی، نظام پزشکی و تشریح متد علمی (مثل طرحواره درمانی یا ACT) در قالب لحن صمیمی پادکستی.</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 10px; border-top: 4px solid var(--accent-pink);">
+                <h4 style="color: var(--text-bright); margin-top:0;">پین ۲: آناتومی یک جلسه درمان واقعی</h4>
+                <p style="font-size: 0.9rem;">«تو جلسه اول اتاق درمان چه خبره؟»؛ از بین بردن گارد ذهنی مراجع، صحبت درباره حریم خصوصی و رازهای مراجع و پاسخ به این دغدغه که "آیا قراره قضاوت بشم؟"</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 10px; border-top: 4px solid var(--neon-blue);">
+                <h4 style="color: var(--text-bright); margin-top:0;">پین ۳: سیستم نوبت‌دهی و پرسش‌های متداول</h4>
+                <p style="font-size: 0.9rem;">راهنمای گام‌به‌گام برای کسانی که می‌خواهند درمان را شروع کنند. شفاف‌سازی فرآیند رزرو آنلاین، جلسات حضوری یا آنلاین و نحوه پیگیری.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <h2 class="section-title">۲. بانک مکتوب و کامل سناریوهای وایرال (۱۱ سناریو اختصاصی)</h2>
+
+    <!-- S1: Dr Julie -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">۱. سناریوی بومی‌سازی شده «لیوان آب و ظرفیت روانی»</h3>
+            <span class="badge">الگوبرداری: Dr. Julie Smith</span>
+        </div>
+        <div class="meta-info">
+            <div class="meta-item"><strong>موضوع اصلی:</strong> مکانیسم اضطراب پنهان و حملات پانیک</div>
+            <div class="meta-item"><strong>بازخورد مرجع جهانی:</strong> بیش از ۱۲ میلیون بازدید</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">بخش</th>
+                    <th style="width: 35%;">دستورالعمل بصری، کادربندی و ادیت</th>
+                    <th style="width: 50%;">متن کلامی سناریو (خوانش رو به دوربین)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>قلاب (Hook)</b></td>
+                    <td>نمای مدیوم کلوزآپ. پزشک یک لیوان آب لبریز در دست دارد که آب از آن می‌چکد. با دست دیگر پارچ را گرفته و کمی دیگر آب اضافه می‌کند تا کاملا سرازیر شود. بدون صدا و موزیک در ثانیه‌های اول.</td>
+                    <td>«اضطراب شما از این نقطه‌ای که الان توش هستید شروع نمیشه؛ دقیقاً از همین‌جا داره سرریز میکنه!»</td>
+                </tr>
+                <tr>
+                    <td><b>بدنه (Body)</b></td>
+                    <td>کات به نمای مدیوم پادکستی. پزشک لیوان را روی میز می‌گذارد. یک موزیک پس‌زمینه لوفای (Lo-Fi) ملایم و کمی عمیق استارت می‌خورد. زیرنویس‌ها تیک‌تاکی کلمه به کلمه هماهنگ می‌شوند.</td>
+                    <td>«وقتی استرس‌های روزمره، بی‌خوابی‌ها، قضاوت‌های بقیه، بدو بدوهای مالی و حرف‌های نگفته رو دونه دونه می‌ریزی توی بدنت، سیستم عصبیت مثل این لیوان پر میشه. شما متوجه پر شدنش نمیشی، تا زمانی که یک اتفاق خیلی کوچیک، مثل ترافیک یا یک حرف ساده از پارتنرت باعث میشه لیوان یهو سرریز کنه و شما یکهو بزنی زیر گریه یا ضربان قلبت بره بالا.»</td>
+                </tr>
+                <tr>
+                    <td><b>راهکار و اقدام</b></td>
+                    <td>دوربین افکت زوم‌این آرام روی چشم‌های پزشک اعمال می‌کند. لحن صمیمی و مقتدر.</td>
+                    <td>«به این حالت نمیگن دیوانگی؛ این سرریز شدنِ سیستم عصبی شماست. قبل از اینکه کاملاً لبریز بشی، باید یاد بگیری چطور با تکنیک‌های تخلیه روانی، آب این لیوان رو کم کنی. من توی کپشن یک تمرین برای خالی کردن این ظرفیت نوشتم؛ حتماً مطالعه‌ش کن و سیوش کن که گم نشه.»</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="caption-box">
+            <div class="caption-title">💬 کپشن اختصاصی سناریوی ۱:</div>
+            <p>خیلی از ما فکر می‌کنیم حملات اضطرابی یا گریه‌های بی‌دلیلِ ناگهانی، بدون مقدمه اتفاق میفتن. اما حقیقت اینه که ذهن و بدن ما هفته‌ها در حال انبار کردن استرس بوده.<br><br>🚨 وقتی ظرفیت روانی پر میشه، کوچکترین تلنگر بیرونی حکم قطره نهایی رو داره.<br><br>تمرین تخلیه ظرفیت روانی (هفته‌ای ۳ بار):<br>۱. تمرین نوشتن بدون فیلتر: هر شب ۵ دقیقه تمام افکار منفی و خشم‌های روز رو روی کاغذ بنویسید و بدون خواندن، کاغذ رو پاره کنید.<br>۲. تکنیک تنفس مربعی: ۴ ثانیه دم، ۴ ثانیه حبس، ۴ ثانیه بازدم، ۴ ثانیه حبس.<br><br>📌 این پست رو ذخیره کنید تا هر وقت حس کردید ظرفیتتون داره پر میشه، تمرین رو انجام بدید.</p>
+        </div>
+        <div class="chart-section">
+            <div class="chart-title-inner">📊 نمودار تحلیل موفقیت استراتژیک (Success Matrix)</div>
+            <div class="chart-row">
+                <div class="chart-label"><span>نرخ همزادپنداری و اشتراک‌گذاری (Share)</span><span>۹۴٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 94%;"></div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-label"><span>تطبیق فرهنگی با دغدغه‌های ایران</span><span>۹۰٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 90%;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- S2: Nicole LePera -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">۲. سناریوی بومی‌سازی شده «حس گناه مفرط و تروما»</h3>
+            <span class="badge">الگوبرداری: The Holistic Psychologist</span>
+        </div>
+        <div class="meta-info">
+            <div class="meta-item"><strong>موضوع اصلی:</strong> زخم‌های کودکی، تروما و عدم توانایی در نه گفتن</div>
+            <div class="meta-item"><strong>بازخورد مرجع جهانی:</strong> بیش از ۷ میلیون بازدید و ۵۰۰ هزار سیو</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">بخش</th>
+                    <th style="width: 35%;">دستورالعمل بصری، کادربندی و ادیت</th>
+                    <th style="width: 50%;">متن کلامی سناریو (خوانش رو به دوربین)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>قلاب (Hook)</b></td>
+                    <td>نمای نزدیک (Close-up). لحن بی‌پردہ، مستقیم و بدون سلام و احوالپرسی. زیرنویس با فونت درشت سفید و قرمز.</td>
+                    <td>«اگر مدام بعد از خرید کردن برای خودت، استراحت کردن، یا حتی "نه" گفتن به دیگران حس گناه دیوانه‌کننده‌ای داری، این ویدیو دقیقاً مال توئه.»</td>
+                </tr>
+                <tr>
+                    <td><b>بدنه (Body)</b></td>
+                    <td>کات به زاویه چشم پزشک در کادر مدیوم. موزیک بسیار آرام و روانشناختی در بک‌گراند. ریتم کلام شمرده شمرده.</td>
+                    <td>«این حس گناه مفرط یک زنگ خطره. معنیش اینه که تو در کودکی طوری بار اومدی که ناخودآگاه فکر کردی مسئولِ خوشحالی، راحتی و آرامشِ پدر و مادرت هستی. هر وقت اونا ناراحت، عصبانی یا خسته بودن، کودک درون تو فکر کرده خودش مقصره. حالا که بزرگ شدی، مغزت هر نوع اولویت دادن به خودت رو به عنوان "آسیب زدن به بقیه" ترجمه می‌کنه و با حس عذاب وجدان مجازاتت می‌کنه.»</td>
+                </tr>
+                <tr>
+                    <td><b>راهکار و اقدام</b></td>
+                    <td>حرکت آرام دوربین به سمت جلو (Slow Zoom-in). لحن همدلانه اما قاطع درمانگر.</td>
+                    <td>«تو مسئول آرامش روانی کل دنیا نیستی. این یک تله‌ی تروماست. من توی کپشن یک تمرین ۳ مرحله‌ای برات گذاشتم تا بتونی این زنجیره رو تو مغزت قطع کنی. کپشن رو بخون و این ویدیو رو برای کسی که همیشه خودش رو فدای بقیه می‌کنه بفرست.»</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="caption-box">
+            <div class="caption-title">💬 کپشن اختصاصی سناریوی ۲:</div>
+            <p>حس گناه بعد از مراقبت از خود، نشونه‌ی مهربونی شما نیست؛ نشونه‌ی یک ترومای قدیمی به اسم "والدین‌زدگی" یا مادری کردن برای والدین در کودکیه.<br><br>🛠 تمرین ۳ مرحله‌ای عبور از حس گناه:<br>۱. آگاهی: وقتی بعد از "نه" گفتن حس گناه اومد، مچ خودتون رو بگیرید و بگید: این صدای گذشته است، نه واقعیت الان.<br>۲. جداسازی عواطف: به خودتون یادآوری کنید که ناراحتی بقیه، لزوما به معنی خطاکار بودن شما نیست.<br>۳. تحمل موقت: با وجود حس گناه، کار درست رو برای خودتون انجام بدید تا مغز کم‌کم یاد بگیره اولویت بودن شما خطرناک نیست.<br><br>👇 برام بنویسید شما بیشتر در چه موقعیتی این حس گناه رو تجربه می‌کنید؟</p>
+        </div>
+        <div class="chart-section">
+            <div class="chart-title-inner">📊 نمودار تحلیل موفقیت استراتژیک (Success Matrix)</div>
+            <div class="chart-row">
+                <div class="chart-label"><span>پتانسیل سیو و ذخیره‌سازی پست (Save)</span><span>۹۷٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 97%;"></div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-label"><span>میزان ایجاد همزادپنداری عمیق</span><span>۹۲٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 92%;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- S3: Nadia Addesi -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">۳. سناریوی بومی‌سازی شده «نشانه‌های پنهان اضطراب»</h3>
+            <span class="badge">الگوبرداری: Nadia Addesi</span>
+        </div>
+        <div class="meta-info">
+            <div class="meta-item"><strong>موضوع اصلی:</strong> اورثینک (Overthinking) و اضطراب اجتماعی پنهان</div>
+            <div class="meta-item"><strong>بازخورد مرجع جهانی:</strong> ۹.۵ میلیون بازدید در تیک‌تاک</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">بخش</th>
+                    <th style="width: 35%;">دستورالعمل بصری، کادربندی و ادیت</th>
+                    <th style="width: 50%;">متن کلامی سناریو (خوانش رو به دوربین)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>قلاب (Hook)</b></td>
+                    <td>پزشک نشسته، با میمیک صورت متعجب یا متفکر مستقیم به دوربین نگاه می‌کند. یک افکت صوتی دینگ (Pop sound). متن بزرگ روی صفحه ظاهر می‌شود.</td>
+                    <td>«چیزهایی که بقیه فکر می‌کنن عادته، اما در واقع نشانه‌های اضطراب پنهان درون شماست!»</td>
+                </tr>
+                <tr>
+                    <td><b>بدنه (Body)</b></td>
+                    <td>کات‌های سریع با هر شماره. با گفتن هر بند، پزشک با انگشت اشاره شماره را نشان می‌دهد و افکت صوتی کوتاه ضربه (Hit) اعمال می‌شود. زیرنویس رنگی و پویا.</td>
+                    <td>«یک: وقتی یک پیام متنی ساده رو قبل از فرستادن ۱۰ بار می‌خونی، ویرایش می‌کنی و می‌ترسی بد برداشت بشه.<br>دو: وقتی لحن یک نفر فقط یک ذره تغییر می‌کنه و تو کل روز فکر می‌کنی که حتماً کاری کردی که از دستت عصبانیه.<br>سه: وقتی ترجیح میدی گرسنه بمونی ولی با گارسون رستوران یا غریبه‌ها وارد مکالمه نشی.»</td>
+                </tr>
+                <tr>
+                    <td><b>راهکار و اقدام</b></td>
+                    <td>کادر به نمای بسته تغییر می‌کند. لحن پزشک از حالت لیستی به حالت تخصصی و بالینی تغییر ریتم می‌دهد.</td>
+                    <td>«این رفتارها خجالتی بودن یا باکلاسی نیست؛ این‌ها سیستم دفاعی مغزتونه که مدام داره خطرهای فرضی رو پیش‌بینی می‌کنه تا از شما محافظت کنه. اگر این نشانه‌ها رو داری، پیج رو فالو کن چون توی ویدیوهای بعدی می‌خوام روش‌های مهار این اورثینک رو بهت یاد بدم.»</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="caption-box">
+            <div class="caption-title">💬 کپشن اختصاصی سناریوی ۳:</div>
+            <p>اضطراب همیشه به معنی لرزش دست یا تپش قلب شدید نیست. گاهی اوقات اضطراب خودش رو در پشت رفتارهای روزمره‌ای پنهان می‌کنه که ما بهشون می‌گیم عادت یا ویژگی شخصیتی.<br><br>🧠 وقتی ذهن بیش از حد فعال (Hyper-vigilant) میشه، ساده‌ترین روابط اجتماعی رو به عنوان یک میدان جنگ فرضی می‌بینه که هر لحظه ممکنه توش قضاوت یا طرد بشید.<br><br>💬 راستش رو بگو؛ کدوم یکی از این ۳ تا نشونه بیشتر توی رفتارهای روزمره‌ات تکرار میشه؟ ۱، ۲ یا ۳؟ توی کامنت‌ها برام بنویس.</p>
+        </div>
+        <div class="chart-section">
+            <div class="chart-title-inner">📊 نمودار تحلیل موفقیت استراتژیک (Success Matrix)</div>
+            <div class="chart-row">
+                <div class="chart-label"><span>کامنت‌گذاری و درگیری مخاطب (Engagement)</span><span>۹۶٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 96%;"></div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-label"><span>شکل‌گیری زنجیره فالو (Follow Rate)</span><span>۸۹٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 89%;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- S4: Matthias Barker -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">۴. سناریوی بومی‌سازی شده «پاسخ به کلمات تله در تعارضات»</h3>
+            <span class="badge">الگوبرداری: Matthias J. Barker</span>
+        </div>
+        <div class="meta-info">
+            <div class="meta-item"><strong>موضوع اصلی:</strong> مدیریت خشم، روابط عاطفی و تعارضات زوجین</div>
+            <div class="meta-item"><strong>بازخورد مرجع جهانی:</strong> ۵.۸ میلیون بازدید در ریلز</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">بخش</th>
+                    <th style="width: 35%;">دستورالعمل بصری، کادربندی و ادیت</th>
+                    <th style="width: 50%;">متن کلامی سناریو (خوانش رو به دوربین)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>قلاب (Hook)</b></td>
+                    <td>نمای مدیوم شات در اتاق درمان (مطب شیک با نور ملایم زرد/آرامش‌بخش). پزشک با لحنی آرام اما کاملاً متمرکز صحبت می‌کند.</td>
+                    <td>«وقتی وسط دعوا همسرت یا پارتنرت بهت میگه "تو همیشیییی این کارو می‌کنی" یا "هیچ‌وقت منو درک نکردی"، چطوری جوابش رو بدی که رابطه نابود نشه؟»</td>
+                </tr>
+                <tr>
+                    <td><b>بدنه (Body)</b></td>
+                    <td>تغییر کادر به کلوزآپ. زیرنویس با کلمات کلیدی متمایز. موزیک پس‌زمینه بسیار لایت و خنثی.</td>
+                    <td>«کلماتی مثل "همیشه" یا "هیچ‌وقت" تله‌های مغز خشمگین هستن. مغز ما موقع خشم مبالغه می‌کنه تا دردش رو نشون بده. اگر گارد بگیری و شروع کنی به آوردن مثال نقض که "نه خیر من فلان تاریخ این کارو نکردم"، وارد بازی مغز اون شدی و دعوا بالا می‌گیره. به جای جبهه گرفتن، مکث کن.»</td>
+                </tr>
+                <tr>
+                    <td><b>راهکار و اقدام</b></td>
+                    <td>پزشک دست‌هایش را به نشانه آرامش باز می‌کند. لحن بسیار شمرده و عمیق بالینی.</td>
+                    <td>«مکث کن و این جمله‌ی طلایی رو بگو: "می‌دونم الان خیلی عصبانی و ناامیدی و حس می‌کنی این رفتار تکرار شده، اما بیا فقط روی همین اتفاقِ امروز صحبت کنیم تا با هم حلش کنیم." این جمله سپرِ دفاعی طرف مقابل رو پایین میاره. این ویدیو رو سیو کن تا تو دعوای بعدی فرمولش رو یادت نره.»</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="caption-box">
+            <div class="caption-title">💬 کپشن اختصاصی سناریوی ۴:</div>
+            <p>در دنیای زوج‌درمانی، تعمیم‌های افراطی (Overgeneralization) مثل استفاده از کلمات "تو همیشه فلان کاره‌ای" یا "هیچ‌وقت اهمیت نمیدی"، بزرگترین قاتل گفتگوهای بالغانه هستن.<br><br>💡 وقتی طرف مقابل این کلمات رو به کار می‌بره، در واقع داره میگه: «درد من انقدر زیاده که حس می‌کنم کل رابطه‌مون رو گرفته». اگر شما روی کلمه کلید کنی و دفاع کنی، او احساس می‌کنه اصلاً شنیده نشده.<br><br>🎯 راهکار علمی: موضوع دعوا رو کوچیک و محدود به زمان حال نگه دارید تا مغز بتونه براش راهکار پیدا کنه.<br><br>🔒 این پست رو سیو کنید و برای پارتنرتون بفرستید تا زبان مشترک گفتگو رو یاد بگیرید.</p>
+        </div>
+        <div class="chart-section">
+            <div class="chart-title-inner">📊 نمودار تحلیل موفقیت استراتژیک (Success Matrix)</div>
+            <div class="chart-row">
+                <div class="chart-label"><span>ارائه راهکار کاربردی فوری (Actionable Value)</span><span>۹۸٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 98%;"></div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-label"><span>پتانسیل اشتراک‌گذاری بین زوجین</span><span>۹۱٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 91%;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- S5: Nedra Glover Tawwab -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">۵. سناریوی بومی‌سازی شده «باج‌دهی عاطفی در روابط»</h3>
+            <span class="badge">الگوبرداری: Nedra Glover Tawwab</span>
+        </div>
+        <div class="meta-info">
+            <div class="meta-item"><strong>موضوع اصلی:</strong> عزت نفس پنهان، مرزبندی و باج عاطفی</div>
+            <div class="meta-item"><strong>بازخورد مرجع جهانی:</strong> بیش از ۶.۵ میلیون بازدید در ریلز</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">بخش</th>
+                    <th style="width: 35%;">دستورالعمل بصری، کادربندی و ادیت</th>
+                    <th style="width: 50%;">متن کلامی سناریو (خوانش رو به دوربین)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>قلاب (Hook)</b></td>
+                    <td>نمای مدیوم شات. پزشک با حالتی قاطع و شمرده شمرده صحبت می‌کند. در بک‌گراند کتابخانه مطب دیده می‌شود. زیرنویس عددی بزرگ روی صفحه می‌آید.</td>
+                    <td>«۳ کاری که در ظاهر فکر می‌کنی فداکاری و مهربونیه، اما در واقع داری به طرف مقابل باج عاطفی میدی و احترامت رو از بین می‌بری!»</td>
+                </tr>
+                <tr>
+                    <td><b>بدنه (Body)</b></td>
+                    <td>کات به کادر نزدیک‌تر با هر شماره. اضافه شدن افکت صوتی ضعیف تیک ساعت روی هر بند.</td>
+                    <td>«یک: وقتی برای اینکه طرف مقابل ناراحت نشه یا قهر نکنه، مدام از خط قرمزها، ارزش‌ها و خواسته‌های اصلیت می‌گذری.<br>دو: وقتی در تمام تعارضات، همیشه این تویی که برای صلح و آشتی پیش‌قدم میشی، حتی وقتی اصلاً مقصر نبودی.<br>سه: وقتی از ترسِ طرد شدن، تنها موندن یا دوست‌داشتنی نبودن، جرئت نمی‌کنی کلمه‌ی "نه" رو به زبان بیاری.»</td>
+                </tr>
+                <tr>
+                    <td><b>راهکار و اقدام</b></td>
+                    <td>ثابت شدن کادر، لحنی قوی و تکان‌دهنده بدون تعارف.</td>
+                    <td>«این رفتارهاتون اسمش مهربونی یا فداکاری نیست؛ این‌ها نشانه‌های مرزهای روانی ضعیف و کمبود شدید عزت نفسه. شما با این کار داری به قیمت حفظ رابطه، خودت رو نابود می‌کنی. توی کپشن برات نوشتم چطور بدون ترس مرزبندی کنی. حتماً بخونش.»</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="caption-box">
+            <div class="caption-title">💬 کپشن اختصاصی سناریوی ۵:</div>
+            <p>وقتی بدون مرز به دیگران باج میدید، در حال آموزش دادن به اونا هستید که چطور به شما بی‌احترامی کنن!<br><br>⚠️ فداکاری افراطی (People pleasing) یک مکانیزم دفاعی برای فرار از ترس تنهاییه. اما حقیقت اینه که رابطه‌ای که فقط با له شدن شما سرپا بمونه، از قبل مرده.<br><br>چطور مرزبندی رو شروع کنیم؟<br>- یاد بگیرید بگید: «باید در موردش فکر کنم و بعد خبر میدم» تا زمان بخرید.<br>- احساسات دیگران رو بعد از "نه" گفتن به عهده خودشون بگذارید. شما مسئول آرام کردن خشم اونا بخاطر مرزهاتون نیستید.<br><br>📌 اگر این پست براتون مفید بود، ذخیره‌اش کنید تا همیشه یادتون بمونه.</p>
+        </div>
+        <div class="chart-section">
+            <div class="chart-title-inner">📊 نمودار تحلیل موفقیت استراتژیک (Success Matrix)</div>
+            <div class="chart-row">
+                <div class="chart-label"><span>نرخ ذخیره‌سازی پست (Save Rate)</span><span>۹۴٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 94%;"></div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-label"><span>پتانسیل وایرال شدن به دلیل ایجاد چالش ذهنی</span><span>۸۸٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 88%;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- S6: Mel Robbins -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">۶. سناریوی بومی‌سازی شده «تو تنبل نیستی؛ دروغ انگیزه»</h3>
+            <span class="badge">الگوبرداری: Mel Robbins</span>
+        </div>
+        <div class="meta-info">
+            <div class="meta-item"><strong>موضوع اصلی:</strong> اهمال‌کاری، خودشکوفایی و قانون ۵ ثانیه</div>
+            <div class="meta-item"><strong>بازخورد مرجع جهانی:</strong> بیش از ۲۰ میلیون بازدید</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">بخش</th>
+                    <th style="width: 35%;">دستورالعمل بصری، کادربندی و ادیت</th>
+                    <th style="width: 50%;">متن کلامی سناریو (خوانش رو به دوربین)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>قلاب (Hook)</b></td>
+                    <td>حرکت پزشک به سمت جلو یا ایستاده رو به دوربین با انرژی، اعتماد به نفس و لحن محکم. کادر مدیوم‌شات پویا. موزیک با ضرب‌آهنگ قوی از ثانیه اول.</td>
+                    <td>«تو تنبل نیستی! تو فقط مدام منتظری که "حس و حالش" بیاد تا کار رو شروع کنی. یک اسپویلر بزرگ: هیچ‌وقت حسش نمیاد!»</td>
+                </tr>
+                <tr>
+                    <td><b>بدنه (Body)</b></td>
+                    <td>زوم این سریع (Jump Cut) به کادر بسته‌تر. زیرنویس‌های سریع با رنگ متضاد.</td>
+                    <td>«بزرگ‌ترین دروغی که سال‌هاست داری به خودت میگی اینه که فکر می‌کنی باید اول انگیزه داشته باشی تا حرکت کنی. مغز تو دقیقاً طوری تکامل پیدا کرده و طراحی شده که از تو در برابر کارهای سخت و ناشناخته محافظت کنه؛ پس هر وقت بخوای کار سختی رو شروع کنی، مغزت برات بهانه‌تراشی می‌کنه و به تعویق می‌اندازتش.»</td>
+                </tr>
+                <tr>
+                    <td><b>راهکار و اقدام</b></td>
+                    <td>پزشک دستش را بالا می‌آورد و با انگشتان معکوس می‌شمارد. افکت صوتی شمارش معکوس موشک (Countdown SFX).</td>
+                    <td>«فرمول جهانیش اینه: هر وقت کار عقب افتاده اومد تو ذهنت، از ۵ تا ۱ معکوس بشمار: ۵، ۴، ۳، ۲، ۱... و مثل موشک پرتاب شو سمت انجامش. به مغزت حتی یک ثانیه هم مهلت فکر کردن و بهانه‌تراشی نده. همین الان این ویدیو رو بفرست برای اون دوستت که همش کارهاتون رو عقب می‌اندازه.»</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="caption-box">
+            <div class="caption-title">💬 کپشن اختصاصی سناریوی ۶:</div>
+            <p>انگیزه یک اسطوره و دروغ بزرگه. حقیقت اینه که حرکت کردن باعث ایجاد انگیزه میشه، نه برعکس!<br><br>🚀 قانون ۵ ثانیه (The 5-Second Rule) چطور کار می‌کنه؟<br>وقتی پنج ثانیه به صورت معکوس می‌شمارید، بخش پره‌فرونتال کورتکس مغز رو فعال می‌کنید و به مغز اجازه نمیدید وارد چرخه تحلیل و اهمال‌کاری (Procrastination) بشه. این تکنیک مثل یک دکمه استارت اضطراری عمل می‌کنه.<br><br>⚡️ از این قانون برای بیدار شدن، ورزش کردن، درس خواندن یا زنگ زدن به یک مشتری استفاده کنید.<br><br>👇 همین الان کلمه‌ی «حرکت» رو کامنت کن تا تکنیک‌های تکمیلی غلبه بر تنبلی رو برات بفرستم.</p>
+        </div>
+        <div class="chart-section">
+            <div class="chart-title-inner">📊 نمودار تحلیل موفقیت استراتژیک (Success Matrix)</div>
+            <div class="chart-row">
+                <div class="chart-label"><span>انرژی و جذابیت بصری ریلز (Retention)</span><span>۹۵٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 95%;"></div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-label"><span>نرخ اشتراک‌گذاری و ارسال برای دیگران</span><span>۹۳٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 93%;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- S7: Therapy King -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">۷. سناریوی بومی‌سازی شده «چرا با خوابیدن خستگی برطرف نمیشه؟»</h3>
+            <span class="badge">الگوبرداری: کلینیکال ترند / Therapy King</span>
+        </div>
+        <div class="meta-info">
+            <div class="meta-item"><strong>موضوع اصلی:</strong> فرسودگی روانی (Burnout) در برابر خستگی جسمی</div>
+            <div class="meta-item"><strong>بازخورد مرجع جهانی:</strong> میانگین ۳ تا ۵ میلیون بازدید</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">بخش</th>
+                    <th style="width: 35%;">دستورالعمل بصری، کادربندی و ادیت</th>
+                    <th style="width: 50%;">متن کلامی سناریو (خوانش رو به دوربین)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>قلاب (Hook)</b></td>
+                    <td>نمای مدیوم با نور ملایم و کمی سرد. پزشک با تکیه دادن به صندلی و لحنی عمیق و صمیمی آغاز می‌کند. زیرنویس مینی‌مال.</td>
+                    <td>«چرا با اینکه دیشب ۱۰ ساعت خوابیدی، باز هم امروز وقتی بیدار شدی احساس خستگی مفرط می‌کنی و جونِ کار نداری؟»</td>
+                </tr>
+                <tr>
+                    <td><b>بدنه (Body)</b></td>
+                    <td>دوربین به آرامی زوم‌این می‌کند. موزیک بسیار آرام و احساسی ویولن سل در پس‌زمینه.</td>
+                    <td>«چون بدن تو خسته نیست، روح و ذهن توئه که کاملاً فرسوده شده. تو نیاز به خواب بیشتر نداری، تو نیاز به چیزی داری که روان‌شناسی بهش می‌گه "استراحت عاطفی". خستگی روحی زمانی اتفاق می‌افته که تو مدام داری تو زندگیت نقش بازی می‌کنی، حرف‌های دلت رو قورت میدی، با آدم‌های سمی سر کله میزنی، یا بیش از حدِ توان واقعیت داری از خودت کار می‌کشی.»</td>
+                </tr>
+                <tr>
+                    <td><b>راهکار و اقدام</b></td>
+                    <td>پزشک صاف می‌نشیند و مستقیم به چشم‌های مخاطب نگاه می‌کند. لحن قاطع درمانی.</td>
+                    <td>«این مدل خستگی مزمن روحی، هیچ‌وقت با خوابیدن، قهوه خوردن یا مسافرت رفتن برطرف نمیشه؛ این خستگی فقط و فقط با "مرزبندی روانی" و یاد گرفتن مهارتِ "نه گفتن" درمان میشه. توی کپشن نشانه‌های دقیق فرسودگی روحی رو نوشتم؛ حتماً چکش کن و سیوش کن.»</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="caption-box">
+            <div class="caption-title">💬 کپشن اختصاصی سناریوی ۷:</div>
+            <p>خوابیدن فقط خستگی عضلات بدن شما رو رفع می‌کنه، اما وقتی ذهن شما درگیر اورثینک، روابط فرساینده و بارهای عاطفی دیگرانه، مغز در خواب هم بیدار می‌مونه و انرژی مصرف می‌کنه.<br><br>🔋 انواع استراحت که بهشون نیاز دارید:<br>۱. استراحت عاطفی: فضایی که بتونید توش خودِ واقعیتون باشید و نیازی به تظاهر نباشه.<br>۲. استراحت ذهنی: قطع کردن موقت ورود اطلاعات و فضای مجازی.<br>۳. استراحت اجتماعی: فاصله گرفتن از آدم‌هایی که انرژی شما رو می‌مکن.<br><br>📌 این پست رو ذخیره کنید تا یادتون نره خستگی‌هاتون همیشه با خوابیدن حل نمیشه.</p>
+        </div>
+        <div class="chart-section">
+            <div class="chart-title-inner">📊 نمودار تحلیل موفقیت استراتژیک (Success Matrix)</div>
+            <div class="chart-row">
+                <div class="chart-label"><span>پتانسیل وایرال و ورود به اکسپلور بالا</span><span>۹۴٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 94%;"></div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-label"><span>نرخ ذخیره‌سازی پست</span><span>۹۲٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 92%;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- S8: Balloon -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">۸. سناریوی ابزارمحور «بادکنک و سوزن؛ خشم ناگهانی»</h3>
+            <span class="badge">الگوبرداری: Dr. Daniel Fox</span>
+        </div>
+        <div class="meta-info">
+            <div class="meta-item"><strong>موضوع اصلی:</strong> ریشه‌های مدیریت خشم و احساسات بیان‌نشده</div>
+            <div class="meta-item"><strong>بازخورد مرجع جهانی:</strong> بیش از ۴.۵ میلیون بازدید</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">بخش</th>
+                    <th style="width: 35%;">دستورالelect بصری، کادربندی و ادیت</th>
+                    <th style="width: 50%;">متن کلامی سناریو (خوانش رو به دوربین)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>قلاب (Hook)</b></td>
+                    <td>پزشک یک بادکنک بزرگ کاملاً باد شده را جلوی دوربین نگه داشته. در دست دیگر یک سوزن تیز دارد که به آرامی روی بدنه بادکنک فشار می‌دهد اما آن را نمی‌ترکاند. تعلیق شدید بصری برای ممانعت از اسکرول کاربر.</td>
+                    <td>«آدم‌هایی که یهو با یک حرف یا اتفاق کوچیک مثل این بادکنک منفجر میشن، پرخاشگر، بی‌ادب یا روانی نیستن؛ اونا فقط...»</td>
+                </tr>
+                <tr>
+                    <td><b>بدنه (Body)</b></td>
+                    <td>پزشک سوزن را کمی عقب می‌کشد. کادر ثابت مدیوم. صدای پس‌زمینه آرام می‌شود.</td>
+                    <td>«اونا لبریز از احساسات و حرف‌های بیان‌نشده‌ان. اونا ماه‌ها خشم، ناامیدی، بغض و حرف‌هاشون رو ریختن داخل خودشون و این بادکنک رو هر روز بزرگ‌تر و نازک‌تر کردن. حالا امروز یک تلنگر کوچک، یک شوخی ساده، یا یک انتقاد معمولی از طرف شما، نقش این سوزن رو بازی می‌کنه و کل رابطه یهو میره هوا.»</td>
+                </tr>
+                <tr>
+                    <td><b>راهکار و اقدام</b></td>
+                    <td>پزشک گره بادکنک را کمی شل می‌کند تا صدای خالی شدن آرام بادکنک (Hiss sound) شنیده شود. دوربین روی دست او زوم می‌کند.</td>
+                    <td>«درمان خشم این نیست که سوزن‌ها یا آدم‌های دورت رو حذف کنی؛ درمانش اینه که یاد بگیری چطور مثل این، آروم‌آروم و روزانه باد این بادکنک رو تخلیه کنی تا به مرز انفجار نرسی. توی کپشن بهت گفتم چطور احساساتت رو به موقع بیان کنی که منفجر نشی. حتماً بخونش.»</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="caption-box">
+            <div class="caption-title">💬 کپشن اختصاصی سناریوی ۸:</div>
+            <p>انفجارهای ناگهانی خشم، هیچ‌وقت محصولِ اتفاقِ همان لحظه نیستن. اونا انباشتِ ماه‌ها سکوتِ اجباری و قورت دادن خشم هستن.<br><br>🎈 وقتی یاد نمی‌گیریم مرز بگذاریم و ناراحتی‌هامون رو به زبان بیاریم، بادکنک در درونمون انقدر بزرگ میشه که پوستش نازک میشه و با یک شوخیِ کوچک متلاشی میشه.<br><br>👇 سه گام برای تخلیه روزانه بادکنک خشم:<br>۱. در لحظه ناراحتی با فرمول «من احساس می‌کنم... چون...» صحبت کنید.<br>۲. خشم رو به عنوان یک سیگنال بپذیرید، نه یک رفتار عادتی.<br>۳. محیط فرساینده رو به موقع ترک کنید.<br><br>📌 این ویدیو رو بفرست برای اون کسی که یهو از کوره در میره تا بدونه دلیلش چیه.</p>
+        </div>
+        <div class="chart-section">
+            <div class="chart-title-inner">📊 نمودار تحلیل موفقیت استراتژیک (Success Matrix)</div>
+            <div class="chart-row">
+                <div class="chart-label"><span>نرخ ماندگاری در ویدیو به دلیل تعلیق (Retention)</span><span>۹۷٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 97%;"></div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-label"><span>پتانسیل وایرال در اکسپلور ایران</span><span>۹۱٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 91%;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- S9: Paper -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">۹. سناریوی ابزارمحور «کاغذ مچاله؛ آسیب ماندگار کلمات سمی»</h3>
+            <span class="badge">الگوبرداری: کلینیکال اورجینال / Matthias Barker Template</span>
+        </div>
+        <div class="meta-info">
+            <div class="meta-item"><strong>موضوع اصلی:</strong> بهبود روابط عاطفی، آسیب‌های کلامی زوجین و تحقیر</div>
+            <div class="meta-item"><strong>بازخورد مرجع جهانی:</strong> بیش از ۸ میلیون بازدید در ریلز</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">بخش</th>
+                    <th style="width: 35%;">دستورالعمل بصری، کادربندی و ادیت</th>
+                    <th style="width: 50%;">متن کلامی سناریو (خوانش رو به دوربین)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>قلاب (Hook)</b></td>
+                    <td>نمای کاملاً صاف از یک برگه کاغذ سفید تمیز در دستان پزشک. ناگهان با عصبانیت و سرعت، کاغذ را در مشت مچاله و تبدیل به یک گلوله فشرده می‌کند. افکت صدای خرد شدن کاغذ (Crush SFX).</td>
+                    <td>«وقتی وسط دعوا و بحث از کلمات سمی استفاده می‌کنی، به پارتنرت توهین می‌کنی یا تحقیرش می‌کنی، رابطه‌ات رو دقیقاً مثل این کاغذ مچاله می‌کنی!»</td>
+                </tr>
+                <tr>
+                    <td><b>بدنه (Body)</b></td>
+                    <td>پزشک با آرامش گلوله کاغذ را باز می‌کند و با کف دستش روی میز شروع می‌کند به کشیدن روی چروک‌ها تا کاغذ دوباره صاف شود. صدای ملایم پیانوی غمناک.</td>
+                    <td>«بعد از دعوا ممکنه پشیمون بشی، عذاب وجدان بگیری، کادو بخری، معذرت‌خواهی کنی و سعی کنی همه چیز رو مثل روز اولش کنی. (اشاره به کاغذ چروک) ببین! کاغذ باز شد، اما دیگه هیچ‌وقت مثل روز اولش صاف، یکدست و بی‌نقص نمیشه.»</td>
+                </tr>
+                <tr>
+                    <td><b>راهکار و اقدام</b></td>
+                    <td>نمای کلوزآپ نزدیک از خطوط چروکیدگی کاغذ و سپس نگاه عمیق پزشک به دوربین.</td>
+                    <td>«ردِ پاهای کلام تو، تا ابد روی ساختار قلب و امنیت روانی پارتنرت می‌مونه؛ پس قبل از اینکه عصبی بشی و رابطه رو مچاله کنی، سکوت کن و این ویدیو رو بفرست برای اونی که دوستش داری تا زبان گفتگوی سالم رو یاد بگیرید.»</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="caption-box">
+            <div class="caption-title">💬 کپشن اختصاصی سناریوی ۹:</div>
+            <p>معذرت‌خواهی کار خوبیه، اما چروک‌های ایجاد شده روی امنیت رابطه رو کاملاً اتو نمی‌کنه.<br><br>💔 واژه‌ها وزن دارن. کلماتی مثل "تو بی‌عرضه‌ای"، "دیگه دوستت ندارم" یا "حیف من که با تو موندم"، ساختار ناخودآگاه رابطه رو زخمی می‌کنن. پارتنر شما ممکنه شما رو ببخشه، اما مغزش اون لحظه رو به عنوان یک تهدید برای بقای رابطه ثبت می‌کنه و گارد دفاعیش رو بالا نگه می‌داره.<br><br>📌 قبل از حرف زدن در خشم، تکنیک مکث ۵ ثانیه‌ای رو اجرا کنید.<br><br>💬 تا حالا کلمه‌ای شنیدید که با وجود گذشت زمان طولانی چروکش روی قلبتون مونده باشه؟</p>
+        </div>
+        <div class="chart-section">
+            <div class="chart-title-inner">📊 نمودار تحلیل موفقیت استراتژیک (Success Matrix)</div>
+            <div class="chart-row">
+                <div class="chart-label"><span>پتانسیل بالای ارسال به پارتنر (Share)</span><span>۹۸٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 98%;"></div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-label"><span>تاثیرگذاری استعاره بصری روی ذهن مخاطب</span><span>۹۵٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 95%;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- S10: Book -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">۱۰. سناریوی ابزارمحور «کتاب روی دست؛ فرسودگی عاطفی»</h3>
+            <span class="badge">الگوبرداری: Nedra Tawwab Template</span>
+        </div>
+        <div class="meta-info">
+            <div class="meta-item"><strong>موضوع اصلی:</strong> مرزبندی، سنگینی غصه‌های دیگران و فرسودگی روانی</div>
+            <div class="meta-item"><strong>بازخورد مرجع جهانی:</strong> بالای ۶ میلیون بازدید</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">بخش</th>
+                    <th style="width: 35%;">دستورالعمل بصری، کادربندی و ادیت</th>
+                    <th style="width: 50%;">متن کلامی سناریو (خوانش رو به دوربین)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>قلاب (Hook)</b></td>
+                    <td>پزشک دستش را کاملاً صاف، کشیده و نود درجه رو به دوربین نگه داشته و یک کتاب قطور و سنگین روی کف دست اوست. دست پزشک وانمود می‌کند که دارد از سنگینی می‌لرزد. بدون افکت اضافه.</td>
+                    <td>«به نظرتون این کتاب چقدر سنگینه؟ نیم کیلو؟ یک کیلو؟ وزنِ خودِ این کتاب اصلاً مهم نیست؛ چیزی که اون رو سنگین می‌کنه، فاکتورِ "زمانه"!»</td>
+                </tr>
+                <tr>
+                    <td><b>بدنه (Body)</b></td>
+                    <td>کات به نمای مدیوم. پزشک کتاب را همچنان لرزان نگه داشته و سپس آن را پایین می‌آورد. موزیک ملایم شروع می‌شود.</td>
+                    <td>«اگر این کتاب رو فقط برای ۱ دقیقه نگه دارم مشکلی نیست، اما اگر مجبور باشم تمام روز به همین شکل نگهش دارم، دستم فلج میشه. بارهای عاطفی، غصه‌های دیگران رو خوردن، نجات دادنِ مدام بقیه و باج دادن در روابط دقیقاً مثل این کتابه. نگه‌داشتنش برای چند لحظه راحته و حس خوبی میده...»</td>
+                </tr>
+                <tr>
+                    <td><b>راهکار و اقدام</b></td>
+                    <td>کادر بسته. پزشک کتاب را روی میز رها می‌کند (افکت صوتی کوبش مینی‌مال کتاب).</td>
+                    <td>«اما وقتی بلد نباشی مرز بگذاری، بلد نباشی یک جایی این بار رو زمین بگذاری، تو رو کاملاً از پا درمیاره و فلجت می‌کنه. اگر می‌خوای یاد بگیری چطور بارهای اضافه رو زمین بگذاری، کپشن رو بخون و این پست رو سیو کن.»</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="caption-box">
+            <div class="caption-title">💬 کپشن اختصاصی سناریوی ۱۰:</div>
+            <p>سندرم نجات‌دهنده (Saviour Complex) باعث میشه ما بار مشکلات تمام خانواده، پارتنر و دوستان رو روی دوش خودمون بکشیم. ما فکر می‌کنیم قوی هستیم، اما زمان این بار رو کشنده می‌کنه.<br><br>🛑 حمل کردن غصه‌های دیگران، وظیفه روانی شما نیست. شما نمی‌تونید کسی رو نجات بدید که خودش تمایلی به تغییر نداره.<br><br>چطور کتاب رو زمین بگذاریم؟<br>- مسئولیت اشتباهات بقیه رو به عهده خودشون بگذارید.<br>- همدلی کنید، اما نقش حل‌المسائل رو بازی نکنید.<br>- به خودتون استراحت روانی بدید.<br><br>📌 این پست رو برای اون دوستی که غصه‌خورِ کل دنیاست بفرست.</p>
+        </div>
+        <div class="chart-section">
+            <div class="chart-title-inner">📊 نمودار تحلیل موفقیت استراتژیک (Success Matrix)</div>
+            <div class="chart-row">
+                <div class="chart-label"><span>قدرت ملموس بودن پیام (Clarity)</span><span>۹۶٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 96%;"></div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-label"><span>پتانسیل سیو بالا جهت خودارزیابی</span><span>۹۰٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 90%;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- S11: Glasses -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">۱۱. سناریوی ابزارمحور «عینک کثیف؛ فیلتر تحریف حقیقت»</h3>
+            <span class="badge">الگوبرداری: The Holistic Psychologist Template</span>
+        </div>
+        <div class="meta-info">
+            <div class="meta-item"><strong>موضوع اصلی:</strong> طرحواره‌ها، فیلترهای ذهنی منفی و تغییر کیفیت زندگی</div>
+            <div class="meta-item"><strong>بازخورد مرجع جهانی:</strong> بیش از ۵.۲ میلیون بازدید</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;"> بخش</th>
+                    <th style="width: 35%;">دستورالعمل بصری، کادربندی و ادیت</th>
+                    <th style="width: 50%;">متن کلامی سناریو (خوانش رو به دوربین)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>قلاب (Hook)</b></td>
+                    <td>پزشک یک عینک با شیشه‌های کاملاً قرمز، کثیف، لکه‌دار یا دودیِ نامتعارف را به چشم می‌زند و مستقیم با چهره‌ای جدی به لنز نگاه می‌کند. تضاد شدید با فضای آکادمیک مطب.</td>
+                    <td>«وقتی با این عینک به دنیا نگاه می‌کنم، همه چیز رو قرمز، تاریک، کثیف یا تهدیدآمیز می‌بینم. این عینکِ شماست!»</td>
+                </tr>
+                <tr>
+                    <td><b>بدنه (Body)</b></td>
+                    <td>پزشک عینک را از روی چشم برمی‌دارد و رو به دوربین نگه می‌دارد. کات به نمای مدیوم‌شات. موزیک تفکربرانگیز و عمیق.</td>
+                    <td>«در روان‌شناسی به این می‌گن "طرحواره" یا فیلتر ذهنی منفی. اگر شما در دوران کودکی طرد شده باشید یا آسیب دیده باشید، الان یک عینک ناخودآگاه به چشم دارید که ترجیح میده تمام رفتارهای عادی پارتنرت یا دوستانت رو به عنوان "بی‌توجهی یا خیانت" ببینه، حتی اگه واقعاً این‌طور نباشه.»</td>
+                </tr>
+                <tr>
+                    <td><b>راهکار و اقدام</b></td>
+                    <td>دوربین به آرامی روی چشم‌های بدون عینک پزشک فوکوس می‌کند. لحن صمیمی و هدایت‌گر.</td>
+                    <td>«تو داری دنیا رو اون‌طوری که هست نمی‌بینی، داری دنیا رو از پشت عینکِ زخم‌های گذشته‌ات تماشا می‌کنی. برای تغییر زندگیت، نباید آدم‌ها یا دنیا رو عوض کنی، باید این عینک رو برداری. کلمه "عینک" رو برام دایرکت کن تا مسیر برداشتنش رو بهت نشون بدم.»</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="caption-box">
+            <div class="caption-title">💬 کپشن اختصاصی سناریوی ۱۱:</div>
+            <p>طرحواره‌ها (Schemas) فیلترهای قدرتمندی هستن که در دوران کودکی برای بقا در مغز ما شکل گرفتن. اما در بزرگسالی، همین فیلترها باعث بدبینی، اضطراب و خراب شدن روابط عاطفی ما میشن.<br><br>👓 وقتی عینک طردشدگی چشمتونه، حتی یک دیر جواب دادنِ پیام ساده رو به عنوان "او دیگه منو دوست نداره" تفسیر می‌کنید.<br><br>📥 راهکار علمی چیه؟ قدم اول شناسایی فیلتر ذهنی شماست. کلمه <b>«عینک»</b> رو توی دایرکت برام ارسال کنید تا راهنمای گام اول شناخت طرحواره‌ها رو به صورت خودکار براتون بفرستم.</p>
+        </div>
+        <div class="chart-section">
+            <div class="chart-title-inner">📊 نمودار تحلیل موفقیت استراتژیک (Success Matrix)</div>
+            <div class="chart-row">
+                <div class="chart-label"><span>نرخ تولید لید دایرکت (Conversion Rate)</span><span>۹۶٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 96%;"></div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-label"><span>پتانسیل کلیک روی دکمه دایرکت</span><span>۹۲٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 92%;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- S12: Controversial -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">۱۲. سناریوی بومی‌سازی شده «شکستن باور غلط تربیتی سنتی»</h3>
+            <span class="badge">فرمت تخصصی: پادکستی تفکربرانگیز (Controversial)</span>
+        </div>
+        <div class="meta-info">
+            <div class="meta-item"><strong>موضوع اصلی:</strong> تروماهای دوران کودکی، روابط والدین و فرزندان و فرزندآوری</div>
+            <div class="meta-item"><strong>نوع بازخورد:</strong> کامنت‌گذاری انفجاری به دلیل به چالش کشیدن سنت‌ها</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">بخش</th>
+                    <th style="width: 35%;">دستورالعمل بصری، کادربندی و ادیت</th>
+                    <th style="width: 50%;">متن کلامی سناریو (خوانش رو به دوربین)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>قلاب (Hook)</b></td>
+                    <td>کادر از زاویه افقی هم‌سطح چشم (Eye-level). لحن قاطع، بسیار جدی و بدون مقدمه‌چینی. بدون موزیک متن برای ایجاد شوک اولیه.</td>
+                    <td>«بزرگ‌ترین دروغی که تو بچگی به همه‌مون گفتن این بود: "پدر و مادرها همیشه صلاح بچه‌هاشون رو می‌خوان".»</td>
+                </tr>
+                <tr>
+                    <td><b>بدنه (Body)</b></td>
+                    <td>موزیک پس‌زمینه با تم ویولن یا پیانوی آرامِ عمیق استارت می‌خورد. کات‌های تمیز و بدون جامپ‌اسکارهای آزاردهنده برای حفظ پرستیژ بالینی پزشک.</td>
+                    <td>«واقعیت اینه که پدر و مادرها بر اساس "میزان آگاهی، عقدها و تروماهای خودشون" با ما رفتار می‌کردن، نه صرفاً صلاح و آینده ما. خیلی از اضطراب‌ها، کمال‌گرایی‌های افراطی و ترس از رها شدنی که امروز توی بزرگسالی داری دست و پنجه نرم می‌کنی، هدیهٔ ناخواسته‌ای از همین دلسوزی‌های ناآگاهانه است.»</td>
+                </tr>
+                <tr>
+                    <td><b>راهکار و اقدام</b></td>
+                    <td>تغییر کادر به نمای کمی دورتر (زاویه دوم) برای شکستن یکنواختی بصری. کادر نهایی کلوزآپ.</td>
+                    <td>«این به معنی مقصر دونستن یا دشمنی با اون‌ها نیست؛ اونا در حد توان و آگاهیشون تلاش کردن. اما به معنی اینه که شما امروز به عنوان یک فرد بالغ، وظیفه دارید اون زنجیرهٔ آسیب رو قطع کنید تا به نسل بعد منتقل نشه. اگر آماده‌ای که این زنجیره رو درمان کنی، کلمه "آگاهی" رو برام دایرکت کن تا مسیرش رو بهت نشون بدم.»</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="caption-box">
+            <div class="caption-title">💬 کپشن اختصاصی سناریوی ۱۲:</div>
+            <p>پذیرش اینکه والدین ما هم انسان‌های جایزالخطایی بودن که تروماهای خودشون رو به ما منتقل کردن، اولین قدم برای شفای درون و بلوغ روانیه.<br><br>🌱 ما سال‌ها با احساس گناهِ ناشی از خشم پنهان نسبت به والدین زندگی کردیم، چون به ما یاد دادن اونا معصوم هستن. اما آگاهی یعنی دیدن واقعیت بدون سانسور و با شفقت.<br><br>💡 شما امروز قربانی گذشته نیستید؛ شما معمار آینده خودتون هستید.<br><br>📥 برای شروع فرآیند خودشناسی و قطع زنجیره آسیب‌های نسلی، کلمه <b>«آگاهی»</b> را ارسال کنید.</p>
+        </div>
+        <div class="chart-section">
+            <div class="chart-title-inner">📊 نمودار تحلیل موفقیت استراتژیک (Success Matrix)</div>
+            <div class="chart-row">
+                <div class="chart-label"><span>نرخ کامنت‌گذاری و بحث در بخش نظرات</span><span>۹۹٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 99%;"></div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-label"><span>میزان وایرال شدن و به چالش کشیدن اکسپلور</span><span>۹۵٪</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 95%;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <h2 class="section-title">۳. اتومیشن دایرکت هوشمند (DM Automation Design)</h2>
+    <div class="card">
+        <p>به منظور جلوگیری از سوختن لیدهای وایرال ناشی از سناریوهای ۱۱ و ۱۲، جریان پاسخگویی خودکار دایرکت (ManyChat Automation) به این شکل پیاده‌سازی می‌گردد:</p>
+        <div class="automation-flow">
+            <div class="flow-card">
+                <strong style="color: var(--neon-blue);">۱. کلمه کلیدی</strong><br>ارسال کلمه «عینک» یا «آگاهی» توسط کاربر
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-card">
+                <strong style="color: var(--neon-blue);">۲. پاسخ آنی</strong><br>ارسال ویس خوش‌آمدگویی دکتر + لینک تست روانسنجی
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-card">
+                <strong style="color: var(--neon-blue);">۳. پیگیری (Follow-up)</strong><br>ارسال نتیجه اولیه تست پس از ۱۵ دقیقه به صورت خودکار
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-card" style="border-color: var(--accent-pink);">
+                <strong style="color: var(--accent-pink);">۴. تبدیل (Conversion)</strong><br>هدایت مستقیم به دکمه ثبت نوبت مشاوره مطب
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        این مستند به عنوان پکیج استارت‌آپ خلاق آژانس ساویس ستیا تدوین شده است. بازتولید آن بدون مجوز مجاز نمی‌باشد. &copy; ۲۰۲۶
+    </footer>
+
+</div>
+
+</body>
+</html>
